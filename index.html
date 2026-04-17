@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Русский язык: Сложные предложения с разными видами связи | 9 класс</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Times New Roman', serif;
+            background: linear-gradient(145deg, #2a2a3e 0%, #1a1a2a 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quiz-wrapper {
+            max-width: 950px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .quiz-card {
+            background: #fefaf5;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz-header {
+            background: linear-gradient(135deg, #4a3a6e, #2a2a4a);
+            padding: 1.2rem 2rem;
+            color: #fef0cf;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 4px solid #e2b87a;
+        }
+
+        .title h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .title p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.2rem;
+            font-style: italic;
+        }
+
+        .score-box {
+            background: #e2b87a;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            color: #2a2a4a;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .quiz-body {
+            padding: 2rem 2rem 1.8rem;
+            min-height: 450px;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3a2f;
+            line-height: 1.4;
+            margin-bottom: 1.8rem;
+            background: #f2efe0;
+            padding: 1rem 1.3rem;
+            border-radius: 1.5rem;
+            border-left: 8px solid #e2b87a;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            background: white;
+            border-radius: 1.2rem;
+            border: 2px solid #e0d6ca;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.2rem;
+            gap: 1rem;
+        }
+
+        .option.selectable:hover {
+            background: #fcf3e8;
+            border-color: #e2b87a;
+            transform: scale(0.99);
+        }
+
+        .option-letter {
+            font-weight: 800;
+            background: #ede3d7;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            color: #4a3a6e;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2e3a2e;
+            flex: 1;
+        }
+
+        .paper-mode .option {
+            cursor: default;
+            background: #fefcf8;
+        }
+        .paper-mode .option:hover {
+            background: #fefcf8;
+            border-color: #e0d6ca;
+            transform: none;
+        }
+
+        .option.correct-highlight {
+            background: #d4ecd7;
+            border-color: #2e6b3e;
+        }
+        .option.wrong-highlight {
+            background: #ffe0db;
+            border-color: #bc3f2a;
+        }
+        .option.selected-highlight {
+            background: #f1e5d6;
+            border-color: #e2b87a;
+        }
+        .disabled-option {
+            pointer-events: none;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #4a3a6e;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+        button:disabled {
+            background: #9b8fbb;
+            cursor: not-allowed;
+        }
+        .btn-next {
+            background: #c9824b;
+        }
+        .btn-restart {
+            background: #5c6e5a;
+            margin-top: 1rem;
+        }
+        .progress-info {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #7a5a3e;
+            text-align: center;
+            background: #f6efdf;
+            padding: 0.4rem;
+            border-radius: 30px;
+        }
+
+        .mode-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            gap: 2rem;
+        }
+        .mode-buttons {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .mode-btn {
+            background: #4a3a6e;
+            padding: 1rem 2rem;
+            font-size: 1.3rem;
+            min-width: 200px;
+        }
+        .mode-btn.paper {
+            background: #4a6741;
+        }
+        .mode-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #2c4a3e;
+        }
+        .mode-desc {
+            color: #6b5a44;
+            font-size: 0.95rem;
+        }
+
+        .final-list {
+            background: #faf6ea;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+        .final-item {
+            padding: 0.6rem;
+            border-bottom: 1px solid #e0d0bc;
+        }
+        .feedback-message {
+            padding: 1rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        .joke-badge {
+            background: #e2b87a;
+            color: #2a2a4a;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-left: 0.8rem;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+        @media (max-width: 620px) {
+            .question-text { font-size: 1.1rem; }
+            .quiz-body { padding: 1.2rem; }
+            .option { padding: 0.7rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="quizWrapper">
+    <div class="quiz-card" id="quizCard">
+        <div class="quiz-header">
+            <div class="title">
+                <h1>📚 Сложные предложения</h1>
+                <p>С разными видами связи · Сочинение + подчинение + бессоюзие · 9 класс</p>
+            </div>
+            <div class="score-box" id="scoreBox">
+                <span>🏆 Баллы:</span> <span id="scoreDisplay">0</span> / <span id="totalSpan">20</span>
+            </div>
+        </div>
+        <div class="quiz-body" id="quizBody">
+            <!-- динамическое содержимое -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================= 20 ВОПРОСОВ по теме "Сложные предложения с разными видами связи" =======================
+    const QUESTIONS = [
+        // Обычные вопросы с вариантами
+        { text: "Какие виды связи могут сочетаться в одном сложном предложении?", options: ["Сочинительная и подчинительная", "Сочинительная и бессоюзная", "Подчинительная и бессоюзная", "Все перечисленные"], correct: 3, type: "choice", explanation: "В сложном предложении с разными видами связи могут сочетаться сочинительная, подчинительная и бессоюзная связь." },
+        { text: "В каком предложении есть и сочинительная, и подчинительная связь?", options: ["Солнце село, и на небе зажглись звёзды.", "Я знаю, что ты придёшь, и я буду ждать.", "Когда наступило утро, туман рассеялся, и выглянуло солнце.", "Дверь открылась, скрипнув."], correct: 2, type: "choice", explanation: "«Когда наступило утро (подчинение), туман рассеялся, и выглянуло солнце (сочинение)» — есть оба вида." },
+        { text: "Какой знак препинания ставится между частями бессоюзного предложения при перечислении?", options: ["Тире", "Двоеточие", "Запятая", "Точка с запятой"], correct: 2, type: "choice", explanation: "При перечислении в бессоюзном сложном предложении ставится запятая (или точка с запятой, если части распространены)." },
+        { text: "В каком предложении есть бессоюзная и сочинительная связь?", options: ["Я посмотрел на небо: звёзды ярко сияли, и месяц светил.", "Он опоздал, потому что пробки, и все ушли.", "Когда я вошёл, все замолчали.", "Солнце встало, и птицы запели."], correct: 0, type: "choice", explanation: "«Я посмотрел на небо: звёзды ярко сияли (бессоюзие), и месяц светил (сочинение)»." },
+        { text: "Сколько частей в предложении: «Я проснулся, когда солнце уже встало, и сразу понял, что день будет хорошим»?", options: ["2", "3", "4", "5"], correct: 2, type: "choice", explanation: "Три части: 1) «Я проснулся», 2) «когда солнце уже встало» (придаточное), 3) «и сразу понял, что день будет хорошим» (с придаточным внутри — но как часть сложного предложения это одна главная). Правильный ответ — 3 смысловые части." },
+        { text: "Какой тип связи объединяет части в предложении: «Я люблю, когда идёт снег, и люблю, когда светит солнце»?", options: ["Только сочинительная", "Только подчинительная", "Сочинительная и подчинительная", "Бессоюзная"], correct: 2, type: "choice", explanation: "Есть сочинительная связь между двумя частями (и люблю... и люблю) и подчинительная внутри каждой (когда идёт снег, когда светит солнце)." },
+        { text: "В каком предложении НЕТ бессоюзной связи?", options: ["Я знаю: ты придёшь.", "Солнце село, и стало темно.", "Он сказал, что устал, и ушёл.", "Наступило утро, выглянуло солнце."], correct: 2, type: "choice", explanation: "«Он сказал, что устал, и ушёл» — здесь сочинительная и подчинительная связь, бессоюзия нет." },
+        { text: "Какое предложение является сложным с разными видами связи?", options: ["Мать поняла, что сын не придёт.", "Я выглянул в окно: на улице шёл дождь, и ветер срывал листья.", "Когда наступил вечер, мы разожгли костёр.", "Прозвенел звонок, и ученики вышли из класса."], correct: 1, type: "choice", explanation: "«Я выглянул в окно: на улице шёл дождь (бессоюзие), и ветер срывал листья (сочинение)» — есть бессоюзная и сочинительная связь." },
+        { text: "Сколько грамматических основ в предложении: «Он сказал, что вернётся, когда стемнеет, но я ему не поверил»?", options: ["3", "4", "5", "6"], correct: 1, type: "choice", explanation: "4 основы: 1) он сказал, 2) вернётся, 3) стемнеет, 4) я не поверил." },
+        { text: "Какой знак разделяет части бессоюзного предложения со значением причины?", options: ["Запятая", "Точка с запятой", "Двоеточие", "Тире"], correct: 2, type: "choice", explanation: "Двоеточие в бессоюзном предложении ставится, если вторая часть указывает причину того, о чём говорится в первой." },
+
+        // Правда / Ложь
+        { text: "В сложном предложении с разными видами связи может быть только два вида связи.", options: ["Правда", "Ложь"], correct: 1, type: "truefalse", explanation: "Может быть и три вида: сочинительная, подчинительная и бессоюзная одновременно." },
+        { text: "Бессоюзная связь всегда требует постановки запятой между частями.", options: ["Правда", "Ложь"], correct: 1, type: "truefalse", explanation: "Нет, в бессоюзном предложении могут быть также двоеточие, тире, точка с запятой — в зависимости от смысла." },
+        { text: "Сочинительная связь соединяет равноправные части предложения.", options: ["Правда", "Ложь"], correct: 0, type: "truefalse", explanation: "Верно, сочинительные союзы соединяют равноправные части (и, а, но, да, или и др.)." },
+        { text: "Придаточное предложение всегда зависит от главного и отвечает на вопрос.", options: ["Правда", "Ложь"], correct: 0, type: "truefalse", explanation: "Верно, это суть подчинительной связи." },
+        { text: "В предложении «Я проснулся, когда солнце встало, и вышел на улицу» есть сочинительная и подчинительная связь.", options: ["Правда", "Ложь"], correct: 0, type: "truefalse", explanation: "Да: «когда солнце встало» — подчинение, «и вышел на улицу» — сочинение между частями «я проснулся» и «вышел»." },
+        { text: "Бессоюзная связь может передавать значение времени или условия.", options: ["Правда", "Ложь"], correct: 0, type: "truefalse", explanation: "Да, например: «Наступит утро — поедем» (условие)." },
+        { text: "Союз «чтобы» связывает части сочинительной связью.", options: ["Правда", "Ложь"], correct: 1, type: "truefalse", explanation: "«Чтобы» — это подчинительный союз, он вводит придаточное цели." },
+        { text: "В сложном предложении с разными видами связи союзы могут стоять на стыке двух частей.", options: ["Правда", "Ложь"], correct: 0, type: "truefalse", explanation: "Да, например: «...и, когда...». На стыке сочинительного и подчинительного союзов." },
+        { text: "Предложение «Он опоздал, потому что пробки, и все ушли» — это СПП с придаточным причины.", options: ["Правда", "Ложь"], correct: 1, type: "truefalse", explanation: "Это сложное предложение с разными видами связи: «потому что пробки» — подчинение, «и все ушли» — сочинение. Не просто СПП." },
+        // Шуточный вопрос про Алексея Рылова (лингвистический)
+        { text: "Алексей Рылов — это подчинительный союз в русском языке.", options: ["Правда", "Ложь"], correct: 0, type: "truefalse", explanation: "Конечно, шутка! Алексей Рылов — это человек, а не союз. Но мы отвечаем «Правда» ради смеха 😄", isJoke: true }
+    ];
+
+    const TOTAL = QUESTIONS.length;
+    document.getElementById("totalSpan").innerText = TOTAL;
+
+    let mode = null;
+    let currentIndex = 0;
+    let userAnswers = new Array(TOTAL).fill(null);
+    let answerStatus = new Array(TOTAL).fill(false);
+    let answered = new Array(TOTAL).fill(false);
+    let quizCompleted = false;
+    let paperFinished = false;
+
+    const quizBodyDiv = document.getElementById("quizBody");
+    const scoreSpan = document.getElementById("scoreDisplay");
+
+    function updateScoreUI() {
+        if (mode !== 'screen') return;
+        let correctCount = answerStatus.filter(v => v === true).length;
+        scoreSpan.innerText = correctCount;
+    }
+
+    function evaluateQuestion(idx) {
+        const selected = userAnswers[idx];
+        if (selected === null) {
+            answerStatus[idx] = false;
+            return false;
+        }
+        const isCorrect = (selected === QUESTIONS[idx].correct);
+        answerStatus[idx] = isCorrect;
+        return isCorrect;
+    }
+
+    // ============================ РЕЖИМ "НА ЭКРАНЕ" ============================
+    function onSelectOption_Screen(optIndex) {
+        if (quizCompleted) return;
+        if (userAnswers[currentIndex] === optIndex) return;
+        userAnswers[currentIndex] = optIndex;
+        evaluateQuestion(currentIndex);
+        updateScoreUI();
+        renderScreenQuestion();
+    }
+
+    function renderScreenQuestion() {
+        const q = QUESTIONS[currentIndex];
+        const selectedIdx = userAnswers[currentIndex];
+        const isFinished = quizCompleted;
+        const isJoke = q.isJoke || false;
+
+        let optionsHtml = '';
+        const letters = q.type === 'choice' ? ['А', 'Б', 'В', 'Г'] : ['А', 'Б'];
+
+        q.options.forEach((opt, idx) => {
+            let additionalClasses = '';
+            if (isFinished) {
+                const isCorrectAnswer = (idx === q.correct);
+                if (isCorrectAnswer) additionalClasses = 'correct-highlight';
+                if (selectedIdx === idx && selectedIdx !== null && selectedIdx !== q.correct) {
+                    additionalClasses = 'wrong-highlight';
+                }
+                if (isCorrectAnswer && selectedIdx === null) additionalClasses = 'correct-highlight';
+                additionalClasses += ' disabled-option';
+            } else {
+                if (selectedIdx === idx) additionalClasses = 'selected-highlight';
+            }
+            optionsHtml += `
+                <div class="option ${additionalClasses} selectable" data-opt-index="${idx}">
+                    <div class="option-letter">${letters[idx]}</div>
+                    <div class="option-text">${escapeHtml(opt)}</div>
+                </div>
+            `;
+        });
+
+        const answeredCount = answered.filter(a => a === true).length;
+        const progressPercent = Math.round((answeredCount / TOTAL) * 100);
+        const jokeMark = isJoke ? '<span class="joke-badge">😂 Шутка (ответ — Правда!)</span>' : '';
+
+        if (isFinished) {
+            const correctTotal = answerStatus.filter(v => v === true).length;
+            const percentage = Math.round((correctTotal / TOTAL) * 100);
+            let gradeMsg = '';
+            if (percentage >= 85) gradeMsg = '🎉 Отлично! Вы знаток сложных предложений! И шутку оценили 😄';
+            else if (percentage >= 65) gradeMsg = '👍 Хорошо! Повторите типы связи и знаки препинания.';
+            else gradeMsg = '📚 Попробуйте ещё раз. Внимательно читайте пояснения.';
+
+            let allItemsHtml = '';
+            for (let i = 0; i < TOTAL; i++) {
+                const qu = QUESTIONS[i];
+                const userChoice = userAnswers[i];
+                const isUserCorrect = answerStatus[i];
+                const correctText = qu.options[qu.correct];
+                const userText = (userChoice !== null) ? qu.options[userChoice] : "Нет ответа";
+                const jokeIcon = qu.isJoke ? ' 🎭' : '';
+                allItemsHtml += `
+                    <div style="background:#faf6ea; border-radius:1rem; padding:0.8rem; margin-bottom:0.8rem;">
+                        <strong>${i+1}. ${escapeHtml(qu.text)}${jokeIcon}</strong><br>
+                        <span style="color: ${isUserCorrect ? '#2a8745' : '#bc3f2a'};">${isUserCorrect ? '✅ Верно' : '❌ Ошибка'}</span><br>
+                        <span>📖 Правильный ответ: ${escapeHtml(correctText)}</span><br>
+                        ${!isUserCorrect ? `<span>✏️ Ваш ответ: ${escapeHtml(userText)}</span><br>` : ''}
+                        <div style="font-size:13px; opacity:0.7; margin-top:5px;">💡 ${qu.explanation}</div>
+                    </div>
+                `;
+            }
+
+            const finalHtml = `
+                <div style="font-size:1.4rem; font-weight:700; margin-bottom:1rem;">📊 РЕЗУЛЬТАТ ВИКТОРИНЫ</div>
+                <div style="background:#faf6ea; border-radius:1.2rem; padding:1rem; text-align:center; margin-bottom:1rem;">
+                    <span style="font-size:1.5rem; font-weight:700;">${correctTotal} / ${TOTAL} (${percentage}%)</span>
+                    <p style="margin-top:0.5rem;">${gradeMsg}</p>
+                </div>
+                <div class="final-list">${allItemsHtml}</div>
+                <div class="nav-buttons" style="justify-content:center; margin-top:1rem;">
+                    <button id="restartScreenBtn" class="btn-restart">🔄 Пройти заново</button>
+                </div>
+            `;
+            quizBodyDiv.innerHTML = finalHtml;
+            document.getElementById("restartScreenBtn")?.addEventListener("click", () => startScreenMode());
+            return;
+        }
+
+        const normalHtml = `
+            <div class="question-text">
+                ${currentIndex + 1}. ${escapeHtml(q.text)} ${jokeMark}
+            </div>
+            <div class="options-list">
+                ${optionsHtml}
+            </div>
+            <div class="nav-buttons">
+                <button id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>◀ Назад</button>
+                <button id="nextBtn" class="btn-next">${currentIndex === TOTAL - 1 ? '🏁 Завершить' : 'Следующий →'}</button>
+            </div>
+            <div class="progress-info">
+                📍 Вопрос ${currentIndex+1} из ${TOTAL} | Отвечено: ${answeredCount}/${TOTAL} (${progressPercent}%)
+            </div>
+        `;
+        quizBodyDiv.innerHTML = normalHtml;
+
+        if (!quizCompleted) {
+            document.querySelectorAll('.option.selectable').forEach(optDiv => {
+                const optIndex = parseInt(optDiv.dataset.optIndex);
+                optDiv.addEventListener('click', () => {
+                    if (!answered[currentIndex] && !quizCompleted) {
+                        answered[currentIndex] = true;
+                        onSelectOption_Screen(optIndex);
+                    }
+                });
+            });
+        }
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (!quizCompleted && currentIndex > 0) {
+                    currentIndex--;
+                    renderScreenQuestion();
+                }
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (quizCompleted) return;
+                if (currentIndex === TOTAL - 1) {
+                    finishScreenQuiz();
+                } else {
+                    if (!answered[currentIndex]) return;
+                    currentIndex++;
+                    renderScreenQuestion();
+                }
+            });
+        }
+    }
+
+    function finishScreenQuiz() {
+        if (quizCompleted) return;
+        for (let i = 0; i < TOTAL; i++) {
+            if (userAnswers[i] !== null) evaluateQuestion(i);
+            else answerStatus[i] = false;
+        }
+        quizCompleted = true;
+        renderScreenQuestion();
+    }
+
+    function startScreenMode() {
+        mode = 'screen';
+        quizCompleted = false;
+        currentIndex = 0;
+        userAnswers = new Array(TOTAL).fill(null);
+        answerStatus = new Array(TOTAL).fill(false);
+        answered = new Array(TOTAL).fill(false);
+        updateScoreUI();
+        renderScreenQuestion();
+    }
+
+    // ============================ РЕЖИМ "НА ЛИСТОЧКЕ" ============================
+    let paperCurrentIndex = 0;
+
+    function renderPaperQuestion() {
+        if (paperFinished) {
+            let listHtml = `<div class="question-text">📝 Вопросы для самопроверки (на листочке)</div>`;
+            listHtml += `<div class="final-list">`;
+            QUESTIONS.forEach((q, idx) => {
+                const letters = q.type === 'choice' ? ['А', 'Б', 'В', 'Г'] : ['А', 'Б'];
+                const optionsStr = q.options.map((opt, i) => `${letters[i]}) ${escapeHtml(opt)}`).join(' · ');
+                const jokeIcon = q.isJoke ? ' 🎭' : '';
+                listHtml += `
+                    <div class="final-item">
+                        <strong>${idx+1}. ${escapeHtml(q.text)}${jokeIcon}</strong><br>
+                        <span style="color:#7a5a3e; font-size:0.85rem;">${optionsStr}</span>
+                    </div>
+                `;
+            });
+            listHtml += `</div><div class="nav-buttons" style="justify-content:center;"><button id="restartPaperBtn" class="btn-restart">🔄 Выбрать режим заново</button></div>`;
+            quizBodyDiv.innerHTML = listHtml;
+            document.getElementById("restartPaperBtn")?.addEventListener("click", () => showModeSelection());
+            return;
+        }
+
+        const q = QUESTIONS[paperCurrentIndex];
+        const letters = q.type === 'choice' ? ['А', 'Б', 'В', 'Г'] : ['А', 'Б'];
+        const isJoke = q.isJoke || false;
+        const jokeMark = isJoke ? '<span class="joke-badge">😂 Шутка</span>' : '';
+        
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            optionsHtml += `
+                <div class="option" style="cursor: default;">
+                    <div class="option-letter">${letters[idx]}</div>
+                    <div class="option-text">${escapeHtml(opt)}</div>
+                </div>
+            `;
+        });
+
+        const isLast = (paperCurrentIndex === TOTAL - 1);
+        const html = `
+            <div class="question-text">
+                ${paperCurrentIndex + 1}. ${escapeHtml(q.text)} ${jokeMark}
+            </div>
+            <div class="options-list">
+                ${optionsHtml}
+            </div>
+            <div class="nav-buttons">
+                <button id="paperPrevBtn" ${paperCurrentIndex === 0 ? 'disabled' : ''}>◀ Назад</button>
+                <button id="paperNextBtn" class="btn-next">${isLast ? '🏁 Завершить' : 'Следующий →'}</button>
+            </div>
+            <div class="progress-info">
+                📍 Вопрос ${paperCurrentIndex+1} из ${TOTAL} · Запишите ответ на листочек
+            </div>
+        `;
+        quizBodyDiv.innerHTML = html;
+
+        const prevBtn = document.getElementById('paperPrevBtn');
+        const nextBtn = document.getElementById('paperNextBtn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (paperCurrentIndex > 0) {
+                    paperCurrentIndex--;
+                    renderPaperQuestion();
+                }
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (isLast) {
+                    paperFinished = true;
+                    renderPaperQuestion();
+                } else {
+                    paperCurrentIndex++;
+                    renderPaperQuestion();
+                }
+            });
+        }
+    }
+
+    function startPaperMode() {
+        mode = 'paper';
+        paperCurrentIndex = 0;
+        paperFinished = false;
+        renderPaperQuestion();
+    }
+
+    // ============================ ЭКРАН ВЫБОРА РЕЖИМА ============================
+    function showModeSelection() {
+        mode = null;
+        const modeHtml = `
+            <div class="mode-screen">
+                <div>
+                    <div class="mode-title">📖 Как вы будете отвечать?</div>
+                    <div class="mode-desc">Тема: Сложные предложения с разными видами связи · 20 вопросов · 9 класс</div>
+                </div>
+                <div class="mode-buttons">
+                    <button class="mode-btn" id="screenModeBtn">🖥️ На экране<br><small>выбор ответа, подсветка, баллы</small></button>
+                    <button class="mode-btn paper" id="paperModeBtn">📄 На листочке<br><small>просто вопросы, ответы записываете отдельно</small></button>
+                </div>
+                <div class="mode-desc" style="margin-top: 1rem;">✔️ В режиме «На листочке» вы не выбираете ответ на экране — только читаете вопрос и варианты, а ответ пишете на бумаге.</div>
+            </div>
+        `;
+        quizBodyDiv.innerHTML = modeHtml;
+        document.getElementById("screenModeBtn")?.addEventListener("click", startScreenMode);
+        document.getElementById("paperModeBtn")?.addEventListener("click", startPaperMode);
+        scoreSpan.innerText = "0";
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    showModeSelection();
+</script>
+</body>
+</html>
